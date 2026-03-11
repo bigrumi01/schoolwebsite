@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>StudentStay · lodge & school guide</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f7fafc;
+      color: #1a2b36;
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ----- NAVBAR (fully responsive) ----- */
+    .navbar {
+      background: white;
+      padding: 0.8rem 5%;
+      box-shadow: 0 4px 16px rgba(0, 20, 10, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .logo span {
+      background: #1f4e3d;
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 550;
+      color: #1f3a4c;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+    .nav-links a:hover {
+      color: #1e7b5b;
+    }
+    .school-hub {
+      background: #1e2b36;
+      color: white !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .school-hub i {
+      font-size: 1rem;
+    }
+
+    /* responsive nav */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+    }
+
+    /* ----- MAIN CONTAINER ----- */
+    .container {
+      max-width: 1300px;
+      margin: 1.8rem auto 3rem;
+      padding: 0 5%;
+    }
+
+    /* title */
+    .page-title h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 650;
+      background: linear-gradient(145deg, #154734, #1f6e54);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+    .page-title p {
+      font-size: 1.2rem;
+      color: #3f5564;
+    }
+
+    /* ----- FILTER BAR (mobile friendly) ----- */
+    .filter-bar {
+      background: white;
+      padding: 1rem 1.8rem;
+      border-radius: 50px;
+      margin: 2.2rem 0 2.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem 1.8rem;
+      box-shadow: 0 10px 25px -8px rgba(0,50,30,0.1);
+      border: 1px solid #e2ecf0;
+    }
+    .location-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .loc {
+      background: #f0f6fa;
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 550;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.1s;
+      white-space: nowrap;
+    }
+    .loc.active {
+      background: #1e4e3c;
+      color: white;
+    }
+    .price-range {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #f0f6fa;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 550;
+    }
+    @media (max-width: 500px) {
+      .filter-bar {
+        border-radius: 30px;
+        padding: 1.2rem;
+      }
+      .loc {
+        white-space: normal;
+        font-size: 0.9rem;
+        padding: 0.4rem 1rem;
+      }
+    }
+
+    /* ----- LODGE GRID (fully responsive with images) ----- */
+    .lodge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    .lodge-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 30, 20, 0.04);
+      transition: transform 0.25s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #e5f0eb;
+    }
+    .lodge-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 38px -12px rgba(40, 100, 70, 0.2);
+    }
+
+    /* image container */
+    .card-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 1rem;
+    }
+    .price-badge {
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(3px);
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.3rem 1.3rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      letter-spacing: 0.3px;
+    }
+    /* unique images for each lodge (unsplash / stock style) */
+    .img1 { background-image: linear-gradient(0deg, rgba(0,30,20,0.4), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&auto=format'); }
+    .img2 { background-image: linear-gradient(0deg, rgba(0,30,20,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&auto=format'); }
+    .img3 { background-image: linear-gradient(0deg, rgba(0,30,20,0.4), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1598928506911-5b200a5b0b9b?w=600&auto=format'); }
+    .img4 { background-image: linear-gradient(0deg, rgba(0,30,20,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1560445110-5e1b7c0fcad5?w=600&auto=format'); }
+    .img5 { background-image: linear-gradient(0deg, rgba(0,30,20,0.4), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1597072689416-3b4f4ac7b2ce?w=600&auto=format'); }
+    .img6 { background-image: linear-gradient(0deg, rgba(0,30,20,0.4), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580214482394-14d8b4d30e9e?w=600&auto=format'); }
+
+    .card-content {
+      padding: 1.5rem 1.5rem 1.8rem;
+      flex: 1;
+    }
+    .lodge-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+    .lodge-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #2f5b6b;
+      font-weight: 500;
+      font-size: 1rem;
+      margin: 0.4rem 0 0.8rem;
+    }
+    .lodge-desc {
+      color: #2d4554;
+      background: #f2faf7;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.95rem;
+      border-left: 4px solid #1f8a6b;
+    }
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      color: #3f5b68;
+    }
+    .amenities i {
+      color: #1e7b5b;
+      width: 1.2rem;
+    }
+
+    /* ----- SCHOOL PLATFORM SECTION (attractive & responsive) ----- */
+    .guide-section {
+      background: linear-gradient(125deg, #0a2b23, #1c5442);
+      border-radius: 48px;
+      padding: 2.5rem 3rem;
+      margin: 3.5rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      color: white;
+      box-shadow: 0 25px 35px -12px #154e3b;
+    }
+    .guide-text h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      font-weight: 600;
+    }
+    .guide-text p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    .guide-btn {
+      background: white;
+      color: #1b4e3d;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      transition: 0.2s;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .guide-btn i {
+      font-size: 1.3rem;
+    }
+    .guide-btn:hover {
+      background: #e3f3ec;
+      transform: scale(1.02);
+    }
+
+    /* school platform collapsible card */
+    .school-platform {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem 2.2rem;
+      margin-top: 1.8rem;
+      border: 2px solid #229e7a;
+      box-shadow: 0 30px 30px -15px rgba(30, 90, 70, 0.3);
+      display: none;
+    }
+    .school-platform.visible {
+      display: block;
+    }
+    .platform-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .platform-info {
+      flex: 2;
+      min-width: 280px;
+    }
+    .platform-info h3 {
+      font-size: 2rem;
+      color: #13402f;
+      margin-bottom: 1.5rem;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin: 2rem 0 1.8rem;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #ebf9f2;
+      padding: 0.9rem 1.3rem;
+      border-radius: 60px;
+    }
+    .step-num {
+      background: #1b735b;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .demo-btn {
+      background: #153b30;
+      border: none;
+      color: white;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .platform-graphic {
+      flex: 1;
+      background: #d7f0e6;
+      border-radius: 30px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      min-width: 200px;
+    }
+    .platform-graphic i {
+      font-size: 4rem;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 50%;
+      color: #1f6e54;
+    }
+    .close-guide {
+      text-align: right;
+      margin-bottom: 1rem;
+    }
+    .close-guide button {
+      background: transparent;
+      border: 2px solid #1f8a6b;
+      color: #1f8a6b;
+      padding: 0.4rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* stats / extra feature: counter */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 70px;
+      padding: 1.3rem 2rem;
+      justify-content: space-around;
+      margin: 2rem 0 0.5rem;
+      gap: 1.5rem;
+      box-shadow: 0 6px 16px #e4f0ea;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1b5c47;
+    }
+    .stat-label {
+      color: #3d5f6b;
+    }
+
+    /* footer */
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      color: #617e8a;
+      border-top: 1px solid #c8dee0;
+      margin-top: 2rem;
+    }
+
+    /* responsiveness tweaks */
+    @media (max-width: 480px) {
+      .card-img {
+        height: 170px;
+      }
+      .guide-section {
+        padding: 2rem 1.5rem;
+        border-radius: 35px;
+      }
+      .guide-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .platform-flex {
+        flex-direction: column;
+      }
+      .step-item {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">🏠 StudentStay <span>lodge</span></div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Lodges</a>
+        <a href="#">Locations</a>
+        <a href="#" class="school-hub" id="schoolHubLink"><i class="fas fa-graduation-cap"></i> School Hub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>your student home, sorted 🏡</h1>
+      <p>Lodges with different prices, locations & images. plus the school registration guide.</p>
+    </div>
+
+    <!-- filter & stats row (more attractive) -->
+    <div class="filter-bar">
+      <div class="location-tabs">
+        <span class="loc active">near campus</span>
+        <span class="loc">city centre</span>
+        <span class="loc">north side</span>
+        <span class="loc">east village</span>
+        <span class="loc">off‑campus</span>
+      </div>
+      <div class="price-range">
+        <i class="fas fa-tags"></i> ₦45k – ₦280k
+      </div>
+    </div>
+
+    <!-- lodge grid with real images -->
+    <div class="lodge-grid">
+      <!-- lodge 1: Acacia -->
+      <div class="lodge-card">
+        <div class="card-img img1"><span class="price-badge">₦85k<span style="font-size: 1rem;">/mo</span></span></div>
+        <div class="card-content">
+          <div class="lodge-name">The Acacia</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> 5 mins Unilag, Akoka</div>
+          <div class="lodge-desc">Self-contained rooms with study desks, WiFi, shared kitchen. Freshers favourite.</div>
+          <div class="amenities"><i class="fas fa-wifi"></i> WiFi <i class="fas fa-shield-alt"></i> 24hr security <i class="fas fa-water"></i> borehole</div>
+        </div>
+      </div>
+      <!-- lodge 2: Heritage House -->
+      <div class="lodge-card">
+        <div class="card-img img2"><span class="price-badge">₦150k</span></div>
+        <div class="card-content">
+          <div class="lodge-name">Heritage House</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> Opposite UI, Ibadan</div>
+          <div class="lodge-desc">Spacious 2‑bedroom flats, backup power, central water. Perfect for final year.</div>
+          <div class="amenities"><i class="fas fa-bolt"></i> 24/7 light <i class="fas fa-dumbbell"></i> gym <i class="fas fa-parking"></i> parking</div>
+        </div>
+      </div>
+      <!-- lodge 3: Summit View -->
+      <div class="lodge-card">
+        <div class="card-img img3"><span class="price-badge">₦52k</span></div>
+        <div class="card-content">
+          <div class="lodge-name">Summit View</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> KNUST junction, Kumasi</div>
+          <div class="lodge-desc">Budget-friendly hostels, shared facilities, study lounge, regular cleaning.</div>
+          <div class="amenities"><i class="fas fa-tshirt"></i> laundry <i class="fas fa-book"></i> library zone <i class="fas fa-couch"></i> common room</div>
+        </div>
+      </div>
+      <!-- lodge 4: Pine Residence -->
+      <div class="lodge-card">
+        <div class="card-img img4"><span class="price-badge">₦210k</span></div>
+        <div class="card-content">
+          <div class="lodge-name">Pine Residence</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> Legon hills, Accra</div>
+          <div class="lodge-desc">Premium en-suite, smart lock, rooftop terrace, bills included.</div>
+          <div class="amenities"><i class="fas fa-snowflake"></i> A/C <i class="fas fa-coffee"></i> café <i class="fas fa-swimmer"></i> pool</div>
+        </div>
+      </div>
+      <!-- lodge 5: Maple Gardens (extra) -->
+      <div class="lodge-card">
+        <div class="card-img img5"><span class="price-badge">₦97k</span></div>
+        <div class="card-content">
+          <div class="lodge-name">Maple Gardens</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> near MUBS, Kampala</div>
+          <div class="lodge-desc">Furnished studios, smart TV, high‑speed internet, security patrol.</div>
+          <div class="amenities"><i class="fas fa-tv"></i> Netflix <i class="fas fa-blender"></i> kitchenette</div>
+        </div>
+      </div>
+      <!-- lodge 6: The Quarters -->
+      <div class="lodge-card">
+        <div class="card-img img6"><span class="price-badge">₦130k</span></div>
+        <div class="card-content">
+          <div class="lodge-name">The Quarters</div>
+          <div class="lodge-location"><i class="fas fa-map-pin"></i> TUK, Nairobi</div>
+          <div class="lodge-desc">Modern shared apartments, fibre WiFi, rooftop study area.</div>
+          <div class="amenities"><i class="fas fa-tree"></i> garden <i class="fas fa-water"></i> water included</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- stats for attractiveness -->
+    <div class="stats-bar">
+      <div class="stat-item"><span class="stat-number">500+</span> <span class="stat-label">students housed</span></div>
+      <div class="stat-item"><span class="stat-number">24</span> <span class="stat-label">lodges</span></div>
+      <div class="stat-item"><span class="stat-number">6</span> <span class="stat-label">cities</span></div>
+      <div class="stat-item"><span class="stat-number">★ 4.8</span> <span class="stat-label">ratings</span></div>
+    </div>
+
+    <!-- LINK / BUTTON that reveals school registration platform -->
+    <div class="guide-section">
+      <div class="guide-text">
+        <h2>🎓 school registration platform</h2>
+        <p>click the link — step‑by‑step guide to create student profile & register.</p>
+      </div>
+      <button class="guide-btn" id="showPlatformBtn"><i class="fas fa-arrow-right"></i> registration guide</button>
+    </div>
+
+    <!-- hidden school platform (revealed on click) -->
+    <div id="schoolPlatform" class="school-platform">
+      <div class="close-guide">
+        <button id="hidePlatformBtn"><i class="fas fa-times"></i> close guide</button>
+      </div>
+      <div class="platform-flex">
+        <div class="platform-info">
+          <h3><i class="fas fa-university"></i> student profile builder</h3>
+          <div class="step-list">
+            <div class="step-item"><span class="step-num">1</span> Choose institution (Unilag, UI, KNUST, Legon, MUBS…)</div>
+            <div class="step-item"><span class="step-num">2</span> Fill personal details & upload ID</div>
+            <div class="step-item"><span class="step-num">3</span> Select programme & level</div>
+            <div class="step-item"><span class="step-num">4</span> Get matric number & digital ID card</div>
+          </div>
+          <button class="demo-btn" id="demoRegisterBtn"><i class="fas fa-id-card"></i> create student profile (demo)</button>
+          <p style="margin-top: 1.5rem; background: #ebf9f2; padding: 0.6rem 1.2rem; border-radius: 40px;"><i class="fas fa-envelope"></i> confirmation & login details sent</p>
+        </div>
+        <div class="platform-graphic">
+          <i class="fas fa-graduation-cap"></i>
+          <h3 style="margin: 1rem 0 0.5rem;">portal</h3>
+          <p>your registration<br>starts here</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 StudentStay — lodges with images & school registration guide. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      const platformDiv = document.getElementById('schoolPlatform');
+      const showBtn = document.getElementById('showPlatformBtn');
+      const hideBtn = document.getElementById('hidePlatformBtn');
+      const demoBtn = document.getElementById('demoRegisterBtn');
+      const schoolHub = document.getElementById('schoolHubLink');
+
+      // function to show platform
+      function showPlatform() {
+        platformDiv.classList.add('visible');
+        setTimeout(() => platformDiv.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+      }
+
+      // event listeners
+      showBtn.addEventListener('click', showPlatform);
+      schoolHub.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPlatform();
+      });
+
+      hideBtn.addEventListener('click', () => {
+        platformDiv.classList.remove('visible');
+      });
+
+      demoBtn.addEventListener('click', () => {
+        alert('📋 Demo: your student profile would be created. (simulated school registration platform)');
+      });
+
+      // make location tabs interactive
+      const locs = document.querySelectorAll('.loc');
+      locs.forEach(l => {
+        l.addEventListener('click', function() {
+          locs.forEach(loc => loc.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      // extra: click on school hub in nav (already)
+    })();
+  </script>
+</body>
+</html>
